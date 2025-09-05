@@ -4,17 +4,16 @@ class Cursos():
         self.codigo=codigo
         self.nombre=nombre
         self.hora_inicio=hora_inicio
-objM=Cursos("MAT101","Matemáticas I","08:00")
-objF=Cursos("FIS202","Física II","10:30")
-objP=Cursos("PROG305","Programación Avanzada","09:15")
-objH=Cursos("HIST110","Historia Universal","07:45")
-objQ=Cursos("QUIM150","Química General","14:00")
+objM=Cursos("TI-2-101","Tecnología de información II","08:45")
+objF=Cursos("FIS-2-202","Física II","15:31")
+objP=Cursos("ALG-2-305","Algoritmos II","09:30")
+objH=Cursos("EST-2-110","Estadística II","17:01")
 ###
-cursos=[objM,objF,objP,objH,objQ]
+cursos=[objM,objF,objP,objH,]
 ### Guardamos los objetos en una lista de objetos denominada "cursos"
 ####
-lista_horarios=[None]*5
-for i in range (5):
+lista_horarios=[None]*len(cursos)
+for i in range (len(cursos)):
     objL=cursos[i]
     lista_horarios[i]=objL.hora_inicio
 print("Lista de horarios desorganizada")
@@ -51,7 +50,7 @@ def buscar():
     curso=input("Ingresa el horario buscado(HH:MM): ")
     pos=-2
     i=-1
-    for i in range(5):
+    for i in range(len(cursos)):
         objPorBuscar=cursos[i]
         nombreCurso=objPorBuscar.hora_inicio
         if(curso==nombreCurso):
